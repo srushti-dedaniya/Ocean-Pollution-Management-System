@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<style>
+    .hero {
+        /* Ocean background image */
+        background: linear-gradient(rgba(10, 61, 98, 0.6), rgba(10, 61, 98, 0.8)), url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        background-size: cover; background-position: center; height: 85vh; 
+        display: flex; align-items: center; justify-content: center; text-align: center; color: white;
+    }
+    .hero h1 { font-size: 4.5rem; margin-bottom: 10px; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); font-weight: 800; letter-spacing: 3px; }
+    .hero p { font-size: 1.5rem; max-width: 800px; margin: 0 auto 30px; line-height: 1.6; font-weight: 300; }
+    .btn { padding: 15px 40px; background: #48dbfb; color: #0a3d62; text-decoration: none; font-weight: bold; border-radius: 30px; transition: 0.3s; font-size: 1.1rem; }
+    .btn:hover { background: #0abde3; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(72, 219, 251, 0.4); }
+    
+    .info-section { padding: 80px 0; background: white; text-align: center; }
+    .info-grid { display: flex; gap: 30px; margin-top: 50px; flex-wrap: wrap; }
+    .info-card { flex: 1; min-width: 250px; padding: 40px 20px; background: #f1f2f6; border-radius: 15px; transition: 0.3s; }
+    .info-card:hover { transform: translateY(-10px); background: #dff9fb; }
+    .info-card i { font-size: 3rem; color: #0a3d62; margin-bottom: 20px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div>
+        <h1>OCEAN PULSE</h1>
+        <p>Monitoring the vital signs of our blue planet. Join us in the fight against marine pollution through data, awareness, and action.</p>
+        <a href="{% url 'awareness' %}" class="btn">Explore the Crisis</a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="info-section">
+        <h2 style="color: #0a3d62; font-size: 2.5rem;">Why We Monitor the Pulse</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <i class="fas fa-globe-americas"></i>
+                <h3>Global Impact</h3>
+                <p>Pollution in one ocean affects the entire global ecosystem. We track the spread of debris worldwide.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-chart-line"></i>
+                <h3>Data Driven</h3>
+                <p>We believe in science. Our dashboard provides real-time insights into the health of major water bodies.</p>
+            </div>
+            <div class="info-card">
+                <i class="fas fa-hands-helping"></i>
+                <h3>Community Action</h3>
+                <p>Change starts with you. Take our survey and learn how small changes can save marine life.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

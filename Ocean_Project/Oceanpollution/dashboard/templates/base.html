@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Ocean Pulse | Marine Analytics</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* INCREASED FONT SIZE HERE */
+        html { font-size: 18px; } 
+        
+        body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #eef2f3; color: #333; display: flex; flex-direction: column; min-height: 100vh; line-height: 1.6; }
+        
+        header { background: #0a3d62; color: white; padding: 20px 0; box-shadow: 0 4px 6px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 1000; }
+        .container { width: 90%; max-width: 1300px; margin: auto; }
+        nav { display: flex; justify-content: space-between; align-items: center; }
+        
+        .logo { font-size: 2rem; font-weight: bold; color: #48dbfb; text-decoration: none; text-transform: uppercase; letter-spacing: 2px; display: flex; align-items: center; gap: 10px; }
+        
+        .nav-links ul { list-style: none; display: flex; gap: 25px; margin: 0; padding: 0; }
+        .nav-links a { color: #ecf0f1; text-decoration: none; transition: 0.3s; font-weight: 500; font-size: 1.1rem; }
+        .nav-links a:hover { color: #48dbfb; }
+        .login-btn { border: 1px solid #48dbfb; padding: 8px 20px; border-radius: 25px; }
+        .login-btn:hover { background: #48dbfb; color: #0a3d62 !important; }
+        
+        footer { background: #0a3d62; color: #82ccdd; text-align: center; padding: 30px; margin-top: auto; font-size: 1rem; }
+        .msg-box { text-align: center; padding: 15px; background: #dff9fb; color: #0a3d62; font-weight: bold; border-bottom: 1px solid #b2bec3; }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="container">
+            <nav>
+                <a href="{% url 'home' %}" class="logo">
+                    <i class="fas fa-heartbeat"></i> Ocean Pulse
+                </a>
+                <div class="nav-links">
+                    <ul>
+                        <li><a href="{% url 'home' %}">Home</a></li>
+                        <li><a href="{% url 'awareness' %}">Awareness</a></li>
+                        <li><a href="{% url 'dashboard' %}">Dashboard</a></li>
+                        <li><a href="{% url 'survey' %}">Survey</a></li>
+                        <li><a href="{% url 'resources' %}">Resources</a></li>
+                        
+                        {% if user.is_authenticated %}
+                            <li><span style="color: #fab1a0; font-size: 1rem;">Researcher: {{ user.username }}</span></li>
+                            <li><a href="{% url 'logout' %}" class="login-btn">Logout</a></li>
+                        {% else %}
+                            <li><a href="{% url 'login' %}" class="login-btn"><i class="fas fa-lock"></i> Login</a></li>
+                        {% endif %}
+                    </ul>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="msg-box">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer><p>&copy; 2026 Ocean Pulse Initiative.</p></footer>
+</body>
+</html>

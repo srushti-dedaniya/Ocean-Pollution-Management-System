@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<style>
+    /* Hero with Scroll Down Hint */
+    .awareness-hero {
+        background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1621451537084-482c73073a0f?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+        background-size: cover; background-position: center;
+        height: 100vh; /* Full viewport height */
+        display: flex; flex-direction: column; justify-content: center; align-items: center;
+        color: white; text-align: center;
+    }
+    .scroll-down { margin-top: 50px; animation: bounce 2s infinite; font-size: 2rem; }
+    @keyframes bounce { 0%, 20%, 50%, 80%, 100% {transform: translateY(0);} 40% {transform: translateY(-10px);} 60% {transform: translateY(-5px);} }
+
+    /* Content Styling */
+    .content-section { padding: 80px 0; }
+    .content-section h2 { font-size: 2.5rem; color: #0a3d62; border-bottom: 3px solid #48dbfb; display: inline-block; margin-bottom: 30px; }
+    .text-block { font-size: 1.2rem; line-height: 1.8; color: #444; margin-bottom: 20px; }
+    
+    .impact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 40px; }
+    .impact-card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .impact-card h3 { color: #e55039; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="awareness-hero">
+    <h1 style="font-size: 4rem;">The State of Our Oceans</h1>
+    <p style="font-size: 1.5rem;">Understanding the depth of the pollution crisis.</p>
+    <div class="scroll-down">
+        <p style="font-size: 1rem;">Scroll for Information</p>
+        <i class="fas fa-chevron-down"></i>
+    </div>
+</div>
+
+<div class="container">
+    
+    <div class="content-section">
+        <h2>What is Ocean Pollution?</h2>
+        <p class="text-block">
+            Ocean pollution is the spreading of harmful substances such as oil, plastic, industrial and agricultural waste, and chemical particles into the ocean. Since the oceans provide the home to wide variety of marine animals and plants, it is the responsibility of every citizen to play his or her part in making these oceans clean so that marine species can thrive for a long period of time.
+        </p>
+        <p class="text-block">
+            <strong>Key Fact:</strong> Over 80% of marine pollution comes from land-based activities. From coral bleaching to the ingestion of microplastics, the signs are visible everywhere.
+        </p>
+    </div>
+
+    <div class="content-section" style="background: #f1f2f6; padding: 50px; border-radius: 15px;">
+        <h2>The Devastating Impacts</h2>
+        
+        <div class="impact-grid">
+            <div class="impact-card">
+                <h3><i class="fas fa-fish"></i> On Marine Life</h3>
+                <p>Marine animals often mistake plastic for food. Sea turtles consume plastic bags, mistaking them for jellyfish, which blocks their digestive systems. Ghost gear (abandoned fishing nets) entangles whales, dolphins, and seals, leading to drowning or starvation.</p>
+            </div>
+            <div class="impact-card">
+                <h3><i class="fas fa-user-injured"></i> On Human Health</h3>
+                <p>Pollution works its way up the food chain. Microplastics have been found in commercial fish, salt, and even tap water. Heavy metals like mercury accumulate in larger fish like tuna, posing serious health risks to humans who consume seafood.</p>
+            </div>
+            <div class="impact-card">
+                <h3><i class="fas fa-biohazard"></i> Dead Zones</h3>
+                <p>Agricultural runoff containing nitrogen and phosphorus causes algae blooms. These blooms deplete oxygen in the water, creating "dead zones" where no marine life can survive. The Gulf of Mexico has one of the largest dead zones in the world.</p>
+            </div>
+            <div class="impact-card">
+                <h3><i class="fas fa-temperature-high"></i> Climate Change</h3>
+                <p>Pollution reduces the ocean's ability to absorb Carbon Dioxide. A healthy ocean is our biggest buffer against climate change, but a polluted one accelerates global warming.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="content-section">
+        <h2>How Can We Reduce It?</h2>
+        <p class="text-block">Prevention is better than cure. While cleanup efforts are helpful, stopping the flow of waste is crucial.</p>
+        <ul style="font-size: 1.2rem; line-height: 2;">
+            <li><strong>Reduce Single-Use Plastics:</strong> Opt for reusable bags, bottles, and utensils.</li>
+            <li><strong>Proper Disposal:</strong> Ensure chemicals, oil, and batteries are not thrown in regular trash or drains.</li>
+            <li><strong>Support Sustainable Seafood:</strong> Buy fish that is harvested sustainably to prevent overfishing and ecosystem damage.</li>
+            <li><strong>Reduce Carbon Footprint:</strong> Ocean acidification is caused by CO2. Reducing energy use helps the ocean.</li>
+        </ul>
+    </div>
+
+</div>
+{% endblock %}

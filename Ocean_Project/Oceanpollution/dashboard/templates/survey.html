@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<style>
+    .quiz-container { max-width: 900px; margin: 50px auto; background: white; padding: 50px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+    .question-block { margin-bottom: 40px; border-bottom: 2px solid #f1f2f6; padding-bottom: 20px; }
+    .question-text { font-size: 1.4rem; font-weight: bold; color: #0a3d62; margin-bottom: 15px; }
+    .options label { display: block; padding: 15px; margin: 10px 0; background: #f1f2f6; border-radius: 8px; cursor: pointer; transition: 0.2s; font-size: 1.1rem; }
+    .options label:hover { background: #dff9fb; border-left: 5px solid #48dbfb; }
+    input[type="radio"] { margin-right: 15px; transform: scale(1.2); }
+    button { width: 100%; background: #0a3d62; color: white; padding: 18px; border: none; font-size: 1.3rem; border-radius: 8px; cursor: pointer; margin-top: 20px; font-weight: bold; }
+    button:hover { background: #3c6382; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="quiz-container">
+        <h1 style="text-align: center; color: #0a3d62;">Public Opinion Survey</h1>
+        <p style="text-align: center; color: #7f8c8d; margin-bottom: 40px; font-size: 1.2rem;">A simple survey for everyone. No science degree required!</p>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            <div class="question-block">
+                <div class="question-text">1. How often do you visit the beach or ocean?</div>
+                <div class="options">
+                    <label><input type="radio" name="q1" value="Weekly"> Once a week or more</label>
+                    <label><input type="radio" name="q1" value="Monthly"> Once a month</label>
+                    <label><input type="radio" name="q1" value="Yearly"> Once a year</label>
+                    <label><input type="radio" name="q1" value="Never"> Rarely or Never</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">2. Have you ever seen plastic trash floating in the water?</div>
+                <div class="options">
+                    <label><input type="radio" name="q2" value="Yes"> Yes, lots of it</label>
+                    <label><input type="radio" name="q2" value="Some"> Yes, a little bit</label>
+                    <label><input type="radio" name="q2" value="No"> No, never</label>
+                    <label><input type="radio" name="q2" value="Unsure"> I don't look for it</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">3. Do you use single-use plastic bags at the grocery store?</div>
+                <div class="options">
+                    <label><input type="radio" name="q3" value="Always"> Yes, always</label>
+                    <label><input type="radio" name="q3" value="Sometimes"> Sometimes</label>
+                    <label><input type="radio" name="q3" value="Rarely"> Rarely</label>
+                    <label><input type="radio" name="q3" value="Never"> No, I bring my own bags</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">4. Do you think ocean pollution affects your health?</div>
+                <div class="options">
+                    <label><input type="radio" name="q4" value="Yes"> Yes, definitely</label>
+                    <label><input type="radio" name="q4" value="Maybe"> Maybe</label>
+                    <label><input type="radio" name="q4" value="No"> No, not really</label>
+                    <label><input type="radio" name="q4" value="Unknown"> I don't know</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">5. Would you participate in a beach cleanup?</div>
+                <div class="options">
+                    <label><input type="radio" name="q5" value="Yes"> Yes, I'd love to</label>
+                    <label><input type="radio" name="q5" value="Maybe"> If I have time</label>
+                    <label><input type="radio" name="q5" value="No"> No, not interested</label>
+                    <label><input type="radio" name="q5" value="Done"> I already have!</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">6. How do you dispose of cooking oil?</div>
+                <div class="options">
+                    <label><input type="radio" name="q6" value="Drain"> Pour it down the sink</label>
+                    <label><input type="radio" name="q6" value="Trash"> Put it in the trash bin</label>
+                    <label><input type="radio" name="q6" value="Recycle"> Take it to a recycling center</label>
+                    <label><input type="radio" name="q6" value="Garden"> Pour it outside</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">7. Do you drink tap water or bottled water?</div>
+                <div class="options">
+                    <label><input type="radio" name="q7" value="Tap"> Tap water (filtered)</label>
+                    <label><input type="radio" name="q7" value="Bottle"> Plastic bottled water</label>
+                    <label><input type="radio" name="q7" value="Both"> Both</label>
+                    <label><input type="radio" name="q7" value="Glass"> Glass bottled water</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">8. Have you heard of the "Great Pacific Garbage Patch"?</div>
+                <div class="options">
+                    <label><input type="radio" name="q8" value="Yes"> Yes, I know about it</label>
+                    <label><input type="radio" name="q8" value="Name"> I've heard the name</label>
+                    <label><input type="radio" name="q8" value="No"> No, never heard of it</label>
+                    <label><input type="radio" name="q8" value="Maybe"> Maybe</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">9. Who do you think is most responsible for cleaning the ocean?</div>
+                <div class="options">
+                    <label><input type="radio" name="q9" value="Gov"> The Government</label>
+                    <label><input type="radio" name="q9" value="People"> Regular Citizens</label>
+                    <label><input type="radio" name="q9" value="Companies"> Big Companies</label>
+                    <label><input type="radio" name="q9" value="Everyone"> Everyone together</label>
+                </div>
+            </div>
+
+            <div class="question-block">
+                <div class="question-text">10. Are you willing to pay extra for plastic-free packaging?</div>
+                <div class="options">
+                    <label><input type="radio" name="q10" value="Yes"> Yes, happy to pay more</label>
+                    <label><input type="radio" name="q10" value="Small"> Yes, a small amount</label>
+                    <label><input type="radio" name="q10" value="No"> No, it should be free</label>
+                    <label><input type="radio" name="q10" value="Depends"> Depends on the price</label>
+                </div>
+            </div>
+
+            <button type="submit">Submit Feedback</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

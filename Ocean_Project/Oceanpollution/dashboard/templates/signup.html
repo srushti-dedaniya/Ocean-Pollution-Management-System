@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block extra_css %}
+<style>
+    .login-wrapper { display: flex; align-items: center; justify-content: center; padding: 50px 0; background: #0a3d62; border-radius: 0 0 12px 12px; }
+    .login-card { background: white; padding: 50px; border-radius: 15px; width: 100%; max-width: 400px; text-align: center; }
+    input { width: 100%; padding: 12px; margin-bottom: 15px; border: 2px solid #eef2f3; border-radius: 6px; box-sizing: border-box; }
+    .btn-login { width: 100%; background: #48dbfb; color: #0a3d62; padding: 12px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <h2>Create Account</h2>
+        <p style="color: #7f8c8d; margin-bottom: 20px;">Join OceanWatch</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="text" name="username" placeholder="Username" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            <button type="submit" class="btn-login">Sign Up</button>
+        </form>
+        <p style="margin-top: 15px;">Have an account? <a href="{% url 'login' %}">Login</a></p>
+    </div>
+</div>
+{% endblock %}
