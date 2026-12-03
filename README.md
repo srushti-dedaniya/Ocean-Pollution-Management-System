@@ -22,31 +22,29 @@ A Django-based web application designed to raise awareness about ocean pollution
 
 ```
 Ocean_Project/
-├── Ocean_Project/
-│   └── Oceanpollution/
-│       ├── manage.py              # Django management script
-│       ├── db.sqlite3             # SQLite database
-│       ├── media/                 # Uploaded research papers
-│       ├── Oceanpollution/        # Project settings
-│       │   ├── settings.py
-│       │   ├── urls.py
-│       │   ├── wsgi.py
-│       │   └── asgi.py
-│       └── dashboard/             # Main application
-│           ├── models.py          # Data models
-│           ├── views.py           # View logic
-│           ├── urls.py            # URL routing
-│           ├── admin.py           # Admin configuration
-│           ├── templates/         # HTML templates
-│           │   ├── base.html
-│           │   ├── home.html
-│           │   ├── awareness.html
-│           │   ├── dashboard.html
-│           │   ├── resources.html
-│           │   ├── survey.html
-│           │   ├── login.html
-│           │   └── signup.html
-│           └── migrations/        # Database migrations
+├── manage.py                      # Django management script
+├── db.sqlite3                     # SQLite database
+├── media/                         # Uploaded research papers
+├── config/                        # Project settings
+│   ├── settings.py
+│   ├── urls.py
+│   ├── wsgi.py
+│   └── asgi.py
+├── dashboard/                     # Main application
+│   ├── models.py                  # Data models
+│   ├── views.py                   # View logic
+│   ├── urls.py                    # URL routing
+│   ├── admin.py                   # Admin configuration
+│   ├── templates/                 # HTML templates
+│   │   ├── base.html
+│   │   ├── home.html
+│   │   ├── awareness.html
+│   │   ├── dashboard.html
+│   │   ├── resources.html
+│   │   ├── survey.html
+│   │   ├── login.html
+│   │   └── signup.html
+│   └── migrations/                # Database migrations
 └── venv/                          # Virtual environment
 ```
 
@@ -62,7 +60,7 @@ Ocean_Project/
 1. Clone the repository:
    ```bash
    git clone https://github.com/yourusername/Ocean_Project.git
-   cd Ocean_Project/Ocean_Project/Oceanpollution
+   cd Ocean_Project
    ```
 
 2. Create and activate a virtual environment:
